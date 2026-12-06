@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT/"skills/ios-product-studio"
 sys.path.insert(0, str(SKILL/"scripts"))
-from edit import file_hash, render
+from edit import file_hash
 
 
 def png_frame(index):
@@ -50,7 +50,14 @@ def check():
             chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
             browser = str(chrome) if chrome.is_file() else None
         output = base/"wide.mp4"
-        render(edit, "landscape", output, browser)
+        installed = base/"agent skills/ios-product-studio"
+        subprocess.run([sys.executable, "-B", str(SKILL/"scripts/install.py"), "--destination", str(installed)], check=True)
+        command = [sys.executable, "-B", str(installed/"scripts/studio.py"), "render", "--edit", str(edit),
+                   "--layout", "landscape", "--out", str(output)]
+        if browser:
+            command.extend(["--browser-executable", browser])
+        result = json.loads(subprocess.check_output(command))
+        assert result["sha256"] == file_hash(output) and result["frames"] == 24
         command = [str(binaries/("ffprobe"+suffix)), "-v", "error", "-select_streams", "v:0", "-count_frames",
                    "-show_entries", "stream=width,height,codec_name,nb_read_frames", "-of", "json", str(output)]
         video = json.loads(subprocess.check_output(command, cwd=binaries))["streams"][0]
