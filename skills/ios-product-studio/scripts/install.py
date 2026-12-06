@@ -1,6 +1,7 @@
 """Install the camera director on a client without copying private connection files."""
 import argparse
 import json
+import datetime
 from pathlib import Path
 import shutil
 import tempfile
@@ -33,7 +34,11 @@ def install(target):
         (new/".studio-installed").write_text("ios-product-studio\n")
         backup = None
         if target.exists():
-            backup = target.with_name(target.name+"-backup-"+uuid.uuid4().hex[:8])
+            # Keep old copies outside the agent's skill discovery directory.
+            backups = target.parent.parent/"skill-backups"
+            backups.mkdir(exist_ok=True)
+            stamp = datetime.datetime.now().strftime("%Y%m%d")
+            backup = backups/(target.name+"-"+stamp+"-"+uuid.uuid4().hex[:8])
             target.rename(backup)
         try:
             new.rename(target)
