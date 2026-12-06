@@ -46,3 +46,9 @@ jobs:
         with:
           python-version: '3.9'
       - run: python -B -m unittest discover -s tests -p test_clients.py -v
+
+      - name: Studio client integrity and retry tests
+        run: python -B -m unittest discover -s tests -p test_studio_client.py -v
+      - name: Render and decode an MP4 on Windows
+        if: runner.os == 'Windows'
+        run: python -B tests/studio_render_smoke.py

@@ -1,0 +1,11 @@
+{
+  "shot": "counter-scroll",
+  "setup": [{"assertVisible": {"id": "increment"}}],
+  "steps": [
+    {"tapOn": {"id": "increment"}},
+    {"assertVisible": "Count: 1"},
+    {"swipe": {"direction": "UP", "duration": 600}},
+    {"swipe": {"direction": "DOWN", "duration": 600}},
+    "waitForAnimationToEnd"
+  ]
+}

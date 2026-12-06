@@ -1,0 +1,12 @@
+{
+  "name": "ios-product-studio-edit",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "remotion": "4.0.548",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  }
+}

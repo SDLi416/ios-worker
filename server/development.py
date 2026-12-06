@@ -192,6 +192,8 @@ class Development:
         return {'launched':s['bundle_id'],'pid':s['app_pid']}
 
     def end(self,jid,s):
+        if s.get('studio_restore_orientation') and s.get('original_orientation') and not s.get('wda'):
+            self.start_controller(jid, s)
         if s.get('original_orientation') and s.get('wda'):
             try:self.request(s,'POST','/orientation',{'orientation':s['original_orientation']})
             except Problem:pass

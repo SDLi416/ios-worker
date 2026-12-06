@@ -7,3 +7,6 @@ The original code in this repository is MIT-licensed. Dependencies retain their 
 - **Apple Xcode, SDKs and simulator runtimes** — installed separately under Apple's terms. No Apple binaries, SDKs or runtime images are distributed here.
 
 The optional launcher is compiled locally from this repository's Swift source. Generated client profiles and certificates are deployment-specific data, not part of the public distribution.
+
+- **Maestro and Eclipse Temurin** are fetched separately by the optional studio preparer. Each pinned upstream archive is checked by SHA-256. Their source and license terms are available from [Maestro](https://github.com/mobile-dev-inc/Maestro) and [Eclipse Adoptium](https://adoptium.net/temurin/).
+- **Remotion** and its compositor are installed by npm when the director renders. The template source is part of this repository. The renderer and its packages have their own [license terms](https://www.remotion.dev/license).

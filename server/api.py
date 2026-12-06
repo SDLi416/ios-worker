@@ -63,12 +63,20 @@ def create_app(config, worker=None):
         return {"service": "ios-worker", "version": VERSION, "time": time.time(),
                 "root": str(engine.root), "active_job": engine.active,
                 "default_simulator": config.get("default_simulator"),
-                "capabilities": ["simulator_inventory", "test_requires_idle_simulator", "development_sessions", "ui_control", "incremental_sync", "stable_workspace", "capture_matrix", "runtime_diagnostics", "compact_status"],
+                "capabilities": ["simulator_inventory", "test_requires_idle_simulator", "development_sessions", "ui_control", "incremental_sync", "stable_workspace", "capture_matrix", "runtime_diagnostics", "compact_status", "product_studio"],
                 "external_volume_uuid": config["volume_uuid"]}
     @app.get('/v1/status')
     def compact_status():
         inventory=engine.simulator_inventory()
         return {'health':health(),'simulators':{'devices':[{k:v for k,v in d.items() if k in {'udid','name','state','runtime','isAvailable','worker_managed'}} for d in inventory['devices'] if d['worker_managed'] or d['udid'] in inventory['booted_ids']], 'booted_ids':inventory['booted_ids'],'total_devices':len(inventory['devices'])},'sessions':[s for s in engine.development.sessions() if s['status'] in {'active','opening','interrupted'}]}
+    @app.get('/v1/studio')
+    def studio_tools():
+        return engine.studio.doctor()
+
+    @app.post('/v1/studio/{job_id}/receipt')
+    def studio_receipt(job_id: str, body: dict):
+        return engine.studio.acknowledge(job_id, body.get('sha256'))
+
     @app.get('/v1/sessions')
     def sessions():return engine.development.sessions()
     @app.get('/v1/toolchain')

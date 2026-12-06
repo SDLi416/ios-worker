@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Product Studio"
+  short_description: "Shoot iOS product footage and edit it with Remotion"
+  default_prompt: "Use $ios-product-studio to storyboard, shoot, and edit my iOS product video."

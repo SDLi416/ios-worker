@@ -19,7 +19,7 @@ import uuid
 import zipfile
 from pathlib import Path, PurePosixPath
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 GB = 1_000_000_000
 CATEGORIES = {
     "derived_data": "Caches/DerivedData", "source_packages": "Caches/SourcePackages",
@@ -222,6 +222,8 @@ class Worker:
 
         from development import Development
         from sources import Sources
+        from studio import Studio
+        self.studio = Studio(self)
         self.development = Development(self)
         self.sources = Sources(self)
         self.save()
@@ -302,6 +304,8 @@ class Worker:
     def execute(self, jid, req):
         action = req["action"]
         result_dir = self.managed_dir("results", jid)
+        if action == "studio":
+            return self.studio.run(jid, req, result_dir)
         if action=='register_device':return self.development.register(jid,req)
         if action in {"session", "ui", "diagnostics", "capture"}:
             return self.development.execute(jid, req)
@@ -665,11 +669,15 @@ class Worker:
     def submit(self, request):
         request = copy.deepcopy(request)
         with self.lock:
+            if request.get("action") == "studio":
+                previous = self.studio.existing(request)
+                if previous is not None:
+                    return copy.deepcopy(previous)
             self.guard(admission=True)
             if self.tasks.full():
                 raise Problem("Queue is full", 429)
             action = request.get("action")
-            if action not in {"build", "test", "archive", "inspect", "export", "git", "simulator", "session", "ui", "diagnostics", "capture", "capture_matrix", "attachments", "prepare", "register_device"}:
+            if action not in {"build", "test", "archive", "inspect", "export", "git", "simulator", "session", "ui", "diagnostics", "capture", "capture_matrix", "attachments", "prepare", "register_device", "studio"}:
                 raise Problem("Unsupported action")
             if action=='test' or (action=='simulator' and request.get('operation')!='create'):
                 self.development.check_device(request)

@@ -16,6 +16,16 @@ flowchart LR
 
 仓库只包含源码和示例配置，**每个部署需生成自己的凭证与证书**。部署后生成的客户端目录包含私密配置，应当私下传递。
 
+## iOS 产品拍摄棚
+
+在 Windows、macOS 或 Linux 上用 `ios-product-studio` 做分镜和剪辑，Mac Worker 上的 Maestro 操作模拟器，`xcrun simctl` 同时录制 H.264 原片。每个镜头都能先排练、再拍摄、单独重拍。Worker 验证解码帧数和画面变化；导演端核对全部文件的 SHA-256 后，原片才进入常规保留策略。
+
+1. 在 2.1 或更新版 Mac Worker 上准备 FFmpeg 和 FFprobe，运行 `"$WORKER_ROOT/Service/venv/bin/python" scripts/prepare_studio.py --root "$WORKER_ROOT"`。指定版本的 Maestro 和 Java 安装到 Worker 外置盘。
+2. 在导演电脑解压[通用 Skill 安装包](https://github.com/SDLi416/ios-worker/releases/tag/v2.1.0)，运行 `python ios-product-studio/scripts/install.py`，Windows 也可以用 `py -3`。Skill 会自动寻找现有 Worker 构建连接配置。拍摄需要 Python 3.9+，剪辑需要 Node.js 22+ 和 npm。
+3. 对 Agent 说“用 `$ios-product-studio` 把这个功能拍成演示视频，输出横版和竖版”，给它项目或构建记录，以及希望观众看到的操作。素材、剪辑清单和成片均可保存在导演电脑的数据盘。
+
+[拍摄指南](skills/ios-product-studio/references/shooting.md) 列有接口、会话、内置示例和重试步骤。[剪辑指南](skills/ios-product-studio/references/editing.md) 包含剪辑清单、字幕、可选本地配音和两种比例的导出方法。
+
 ## 能力
 
 | 能力 | 内容 |

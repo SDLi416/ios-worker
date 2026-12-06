@@ -32,6 +32,16 @@ This repository contains source code and example configuration only. **Generate 
 
 The server targets macOS with full Xcode and Python 3.11+. Apple Silicon is the currently exercised host architecture. An external APFS SSD is recommended: source revisions and working copies use copy-on-write clones when available. Device registration copies and verifies an **existing idle** simulator's data onto that SSD, retaining its original data as a backup. It does not create or erase simulators.
 
+## Product video studio
+
+Use the portable `ios-product-studio` skill to storyboard on Windows, macOS or Linux, shoot on a managed Mac simulator, and render locally with Remotion. Each shot runs a local Maestro flow around `xcrun simctl` H.264 recording. A rehearsal checks the same UI actions. The Worker checks decoded frames and visible motion. The director verifies SHA-256 before the footage becomes eligible for normal retention.
+
+1. On the Mac with Worker 2.1+, make FFmpeg and FFprobe available and run `"$WORKER_ROOT/Service/venv/bin/python" scripts/prepare_studio.py --root "$WORKER_ROOT"`. The pinned Maestro and Java runtime go on the configured external SSD.
+2. On the director, extract the [portable release](https://github.com/SDLi416/ios-worker/releases/tag/v2.1.0) and run `python ios-product-studio/scripts/install.py` (Windows also supports `py -3`). The existing build profile is detected automatically. Python 3.9+ drives the camera. Node.js 22+ and npm render the edit.
+3. Ask the agent to use `$ios-product-studio` with a build, the product action and the desired format. A failed transfer can resume at the file level. Individual shots can be retaken while the other cuts stay in the edit.
+
+The [shooting guide](skills/ios-product-studio/references/shooting.md) includes the HTTPS contract and a runnable example. The [editing guide](skills/ios-product-studio/references/editing.md) covers trimming, captions, local narration, and portrait/landscape exports.
+
 ## Quick start: Mac owner
 
 Prerequisites: full Xcode with its initial setup completed, a compatible installed simulator runtime, Python 3.11+, Git and a mounted external SSD. XcodeGen is optional for the included sample. Keep the checkout on external storage too if internal space is limited.

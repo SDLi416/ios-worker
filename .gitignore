@@ -54,3 +54,7 @@ __pycache__/
 DerivedData/
 # Generated example project
 examples/CounterApp/CounterDemo.xcodeproj/
+
+# Local studio edits and renderer dependencies
+node_modules/
+.studio-render/
